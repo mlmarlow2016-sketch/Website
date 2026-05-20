@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FAQSection from '../components/FAQSection.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import JsonLd from '../components/JsonLd.astro';
+import services from '../data/services.json';
+import testimonials from '../data/testimonials.json';
+import company from '../data/company.json';
+
+const homeFaqs = [
+  {
+    question: 'What services does Palm & Cedar Ventures offer?',
+    answer: 'Palm & Cedar Ventures offers home buying assistance, home selling services (including direct cash offers), private real estate lending, and investment property acquisition services throughout Gaston County, NC and surrounding communities in NC and Upstate SC.',
+  },
+  {
+    question: 'Where does Palm & Cedar Ventures operate?',
+    answer: 'We are based in Gastonia, NC and serve a broad service area including all of Gaston County, Cleveland County, Lincoln County, Catawba County, Iredell County, and the Upstate South Carolina counties of Cherokee and York — roughly a one- to two-hour radius of Gastonia, excluding the Charlotte metro core.',
+  },
+  {
+    question: 'How do I get a cash offer for my Gastonia home?',
+    answer: 'Contact Palm & Cedar Ventures by phone at (704) 916-9299 or through our contact form. We schedule a quick walkthrough, present a no-obligation cash offer typically within 48 hours, and can close in as few as 7 days with no repairs required.',
+  },
+  {
+    question: 'Does Palm & Cedar Ventures work with real estate investors?',
+    answer: 'Yes. We maintain an active pipeline of off-market properties throughout Gaston County and surrounding areas and can provide private lending for acquisitions and renovations. Contact us to join our investor list.',
+  },
+  {
+    question: 'Is Palm & Cedar Ventures a real estate agent or an investor?',
+    answer: 'Palm & Cedar Ventures is a real estate investment company. We buy homes directly, sell investment properties, and provide private lending. We work with buyers and investors throughout Gaston County and the surrounding region.',
+  },
+];
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'RealEstateAgent'],
+  '@id': 'https://palmcedarventures.com/#business',
+  name: 'Palm & Cedar Ventures',
+  legalName: 'Palm & Cedar Ventures, LLC',
+  description: company.description,
+  url: 'https://palmcedarventures.com',
+  logo: 'https://palmcedarventures.com/favicon.svg',
+  telephone: '+17049169299',
+  email: company.email,
+  priceRange: company.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gastonia',
+    addressRegion: 'NC',
+    postalCode: '28056',
+    addressCountry: 'US',
+  },
+  openingHoursSpecification: company.hoursSchema.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dayOfWeek,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  areaServed: company.areaServed.map((area) => ({
+    '@type': 'AdministrativeArea',
+    name: area,
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Real Estate Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name },
+    })),
+  },
+  sameAs: Object.values(company.social),
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://palmcedarventures.com/#website',
+  url: 'https://palmcedarventures.com',
+  name: 'Palm & Cedar Ventures',
+  publisher: { '@id': 'https://palmcedarventures.com/#business' },
+};
+---
+
+<BaseLayout
+  title="Palm & Cedar Ventures — Gastonia NC Real Estate & Investment"
+  description="Palm & Cedar Ventures offers home buying, home selling, private lending, and investment property services in Gastonia, NC. Serving Gaston County and a wide radius throughout NC and Upstate SC."
+>
+  <Fragment slot="head">
+    <JsonLd schema={localBusinessSchema} />
+    <JsonLd schema={websiteSchema} />
+  </Fragment>
+
+  <!-- Hero -->
+  <HeroSection
+    heading="Your Trusted Real Estate Partner in Gaston County"
+    subheading="Palm & Cedar Ventures helps homeowners sell quickly, buyers find their next home, and investors build lasting wealth throughout Gastonia, NC and the surrounding region."
+    primaryCTA={{ text: 'Get a Free Consultation', href: '/contact/' }}
+    secondaryCTA={{ text: 'View Our Services', href: '/services/' }}
+    size="tall"
+  />
+
+  <!-- Services -->
+  <section class="py-16 bg-white" aria-labelledby="services-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 id="services-heading" class="section-heading">How We Can Help</h2>
+        <p class="section-subheading max-w-2xl mx-auto">Whether you're buying, selling, lending, or investing — Palm & Cedar Ventures brings local expertise and a straightforward approach to every transaction.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {services.map((service) => (
+          <ServiceCard
+            slug={service.slug}
+            name={service.name}
+            tagline={service.tagline}
+            description={service.shortDescription}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About / GEO Entity Paragraph -->
+  <section class="py-16 bg-brand-offwhite" aria-labelledby="about-intro-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 id="about-intro-heading" class="section-heading">About Palm &amp; Cedar Ventures</h2>
+          <div class="mt-5 space-y-4 text-brand-black/80 leading-relaxed">
+            <p>
+              Palm &amp; Cedar Ventures is a real estate investment company based in Gastonia, North Carolina. We serve homeowners, home buyers, and real estate investors throughout Gaston County, Cleveland County, Lincoln County, Catawba County, Iredell County, and the Upstate South Carolina counties of Cherokee and York.
+            </p>
+            <p>
+              Our services include home buying assistance, home selling — including direct cash purchases with no repairs required — private real estate lending, and investment property acquisition and analysis. Jason Eudy (Operating Manager) and Morgan Colvard (Chief Marketing Officer) lead the team with a combined commitment to straightforward transactions and genuine local knowledge.
+            </p>
+            <p>
+              We can be reached by phone at <a href="tel:+17049169299" class="text-brand-forest font-medium hover:underline">(704) 916-9299</a> or by email at <a href="mailto:info@palmcedarventures.com" class="text-brand-forest font-medium hover:underline">info@palmcedarventures.com</a>. Our office serves the greater Gastonia, NC area Monday through Saturday, 8:00 AM to 7:00 PM.
+            </p>
+          </div>
+          <div class="mt-7">
+            <a href="/about/" class="btn-secondary">Meet the Team</a>
+          </div>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="grid grid-cols-2 gap-5">
+          {[
+            { stat: '5+', label: 'Years in Real Estate' },
+            { stat: '100%', label: 'Local Expertise' },
+            { stat: 'Fast', label: 'Cash Closings Available' },
+            { stat: 'Free', label: 'Consultations' },
+          ].map((item) => (
+            <div class="card text-center">
+              <div class="font-serif text-3xl font-bold text-brand-forest">{item.stat}</div>
+              <div class="text-sm text-brand-taupe mt-1 font-medium">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 bg-white" aria-labelledby="testimonials-heading">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="testimonials-heading" class="section-heading text-center mb-10">What Our Clients Say</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {testimonials.map((t) => (
+          <TestimonialCard
+            quote={t.quote}
+            authorName={t.authorName}
+            authorTitle={t.authorTitle}
+            authorLocation={t.authorLocation}
+            rating={t.rating}
+          />
+        ))}
+        <!-- Placeholder for additional testimonials -->
+        <div class="card flex items-center justify-center text-center text-brand-stone/60 text-sm italic border-dashed">
+          More reviews coming soon
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas Teaser -->
+  <section class="py-14 bg-brand-taupe-light" aria-labelledby="areas-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 id="areas-heading" class="section-heading">Serving Gaston County and Beyond</h2>
+        <p class="section-subheading max-w-2xl mx-auto">We work throughout a broad region — from small Gaston County towns to communities across the NC/SC border.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        {['Gastonia', 'Belmont', 'Mount Holly', 'Cramerton', 'Kings Mountain', 'Shelby', 'Lincolnton', 'Hickory', 'Gaffney SC', 'Rock Hill SC'].map((city) => (
+          <span class="bg-white border border-brand-taupe-light text-brand-black text-sm px-4 py-2 rounded-full font-medium">
+            {city}
+          </span>
+        ))}
+        <a href="/service-areas/" class="bg-brand-forest text-white text-sm px-4 py-2 rounded-full font-medium hover:bg-brand-forest-dark transition-colors">
+          View All Areas →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQSection faqs={homeFaqs} heading="Common Questions" />
+
+  <!-- CTA -->
+  <CTABanner
+    heading="Ready to Get Started?"
+    subtext="Whether you're buying, selling, or investing — we're ready to talk. Free consultations, no pressure."
+    primaryCTA={{ text: 'Contact Us Today', href: '/contact/' }}
+    secondaryCTA={{ text: 'Call (704) 916-9299', href: 'tel:+17049169299' }}
+  />
+</BaseLayout>

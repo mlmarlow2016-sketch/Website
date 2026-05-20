@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../components/BreadcrumbNav.astro';
+import CTABanner from '../components/CTABanner.astro';
+import JsonLd from '../components/JsonLd.astro';
+import projects from '../data/projects.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Projects', url: 'https://palmcedarventures.com/projects/' },
+];
+
+const badgeClass: Record<string, string> = {
+  Sold: 'badge-sold',
+  'Coming Soon': 'badge-coming-soon',
+  Available: 'badge-available',
+};
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Palm & Cedar Ventures — Recent Projects',
+  url: 'https://palmcedarventures.com/projects/',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${p.status}: ${p.address}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Projects & Portfolio | Palm & Cedar Ventures | Gastonia, NC"
+  description="Browse recent real estate projects by Palm & Cedar Ventures in Gastonia, NC and Gaston County — homes sold, coming soon, and available investment properties."
+>
+  <Fragment slot="head">
+    <JsonLd schema={listSchema} />
+  </Fragment>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <section class="bg-brand-taupe-light py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Our Projects</h1>
+      <p class="mt-4 text-brand-taupe text-lg leading-relaxed">
+        A look at recent homes we've sold, coming-soon listings, and available investment properties throughout Gaston County and surrounding communities.
+      </p>
+    </div>
+  </section>
+
+  <!-- Status Legend -->
+  <div class="bg-white border-b border-brand-taupe-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap gap-4 items-center">
+      <span class="text-xs font-semibold text-brand-stone uppercase tracking-wider">Status:</span>
+      <span class="badge-sold">Sold</span>
+      <span class="badge-coming-soon">Coming Soon</span>
+      <span class="badge-available">Available</span>
+    </div>
+  </div>
+
+  <section class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {projects.length === 0 ? (
+        <div class="text-center py-20 text-brand-stone">
+          <p class="text-lg">Projects coming soon — check back shortly or <a href="/contact/" class="text-brand-forest hover:underline">contact us</a> for current inventory.</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <article class="bg-white rounded-lg border border-brand-taupe-light shadow-sm overflow-hidden flex flex-col">
+              <!-- Image -->
+              <div class="relative bg-brand-taupe-light aspect-[4/3] overflow-hidden">
+                {project.image !== '/images/projects/placeholder.jpg' ? (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                  />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center" aria-label={project.imageAlt}>
+                    <svg class="w-16 h-16 text-brand-taupe/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                  </div>
+                )}
+                <!-- Status Badge -->
+                <div class="absolute top-3 left-3">
+                  <span class={badgeClass[project.status] ?? 'badge-available'}>
+                    {project.status}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="p-5 flex flex-col flex-1">
+                <h2 class="font-semibold text-brand-black">{project.address}</h2>
+                <div class="flex gap-4 mt-2 text-sm text-brand-stone">
+                  {project.beds && <span>{project.beds} bd</span>}
+                  {project.baths && <span>{project.baths} ba</span>}
+                  {project.sqft && <span>{project.sqft.toLocaleString()} sqft</span>}
+                </div>
+                {project.caption && (
+                  <p class="text-sm text-brand-black/70 mt-3 leading-relaxed flex-1">{project.caption}</p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <!-- How to add a project -->
+      <div class="mt-12 p-6 bg-brand-offwhite rounded-lg border border-brand-taupe-light">
+        <h3 class="font-semibold text-brand-black mb-2">Adding a Project</h3>
+        <p class="text-sm text-brand-stone leading-relaxed">
+          To add a project to this gallery, edit <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">src/data/projects.json</code> and add an entry with <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">image</code>, <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">address</code>, <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">status</code> (Sold / Coming Soon / Available), <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">beds</code>, <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">baths</code>, <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">sqft</code>, and <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">caption</code>. Place the property photo in <code class="bg-white px-1.5 py-0.5 rounded text-brand-forest text-xs font-mono">public/images/projects/</code> then rebuild.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Interested in Working with Us?"
+    subtext="Whether you want to sell, buy, or invest — let's talk about your next move."
+    primaryCTA={{ text: 'Free Consultation', href: '/contact/' }}
+    secondaryCTA={{ text: 'View Our Services', href: '/services/' }}
+    variant="forest"
+  />
+</BaseLayout>

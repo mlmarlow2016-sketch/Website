@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../components/BreadcrumbNav.astro';
+import ContactForm from '../components/ContactForm.astro';
+import JsonLd from '../components/JsonLd.astro';
+import company from '../data/company.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Contact', url: 'https://palmcedarventures.com/contact/' },
+];
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Palm & Cedar Ventures',
+  url: 'https://palmcedarventures.com/contact/',
+  description: 'Contact Palm & Cedar Ventures in Gastonia, NC for home buying, selling, private lending, and investment property services throughout Gaston County and surrounding communities.',
+  mainEntity: { '@id': 'https://palmcedarventures.com/#business' },
+};
+---
+
+<BaseLayout
+  title="Contact Palm & Cedar Ventures | Gastonia, NC"
+  description="Contact Palm & Cedar Ventures in Gastonia, NC. Call (704) 916-9299 or send a message for a free consultation on buying, selling, private lending, or investment properties in Gaston County."
+>
+  <Fragment slot="head">
+    <JsonLd schema={contactSchema} />
+  </Fragment>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <!-- Hero -->
+  <section class="bg-brand-taupe-light py-14">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Get in Touch</h1>
+      <p class="mt-4 text-brand-taupe text-lg">Free consultations for buyers, sellers, and investors. No pressure, no obligation.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+        <!-- Form -->
+        <div class="lg:col-span-3">
+          <h2 class="font-serif text-2xl font-bold text-brand-black mb-6">Send Us a Message</h2>
+          <ContactForm subject="Website Contact Form Submission" />
+        </div>
+
+        <!-- Contact Details -->
+        <div class="lg:col-span-2 space-y-8">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-brand-black mb-5">Contact Information</h2>
+            <address class="not-italic space-y-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-taupe mb-1">Phone</p>
+                <a href={company.phoneHref} class="text-brand-forest font-semibold text-lg hover:underline">{company.phoneDisplay}</a>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-taupe mb-1">Email</p>
+                <a href={`mailto:${company.email}`} class="text-brand-forest font-semibold hover:underline">{company.email}</a>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-taupe mb-1">Location</p>
+                <p class="text-brand-black">{company.city}, {company.state} {company.zip}</p>
+                <p class="text-brand-stone text-sm">Serving Gaston County and surrounding areas</p>
+              </div>
+            </address>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-taupe mb-3">Business Hours</h3>
+            <ul class="space-y-1.5 text-sm">
+              {Object.entries(company.hours).map(([day, hours]) => (
+                <li class="flex justify-between gap-4 text-brand-black/80">
+                  <span class="font-medium">{day}</span>
+                  <span class={hours === 'Closed' ? 'text-brand-stone' : ''}>{hours}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-taupe mb-3">Follow Us</h3>
+            <div class="flex gap-3">
+              <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" class="text-brand-taupe hover:text-brand-forest transition-colors font-medium text-sm">Facebook</a>
+              <span class="text-brand-stone">·</span>
+              <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" class="text-brand-taupe hover:text-brand-forest transition-colors font-medium text-sm">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

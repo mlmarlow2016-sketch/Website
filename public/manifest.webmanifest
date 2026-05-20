@@ -1,0 +1,12 @@
+{
+  "name": "Palm & Cedar Ventures",
+  "short_name": "Palm & Cedar",
+  "description": "Real estate and investment services in Gastonia, NC and surrounding communities",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F7",
+  "theme_color": "#334629",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Blog', url: 'https://palmcedarventures.com/blog/' },
+];
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout
+  title="Real Estate Blog | Palm & Cedar Ventures | Gastonia NC"
+  description="Real estate insights, market updates, and buying and selling guides for Gastonia, NC and Gaston County from the team at Palm & Cedar Ventures."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <section class="bg-brand-taupe-light py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Real Estate Insights</h1>
+      <p class="mt-4 text-brand-taupe text-lg">Market updates, buying and selling guides, and local real estate knowledge from the Palm &amp; Cedar Ventures team.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {posts.length === 0 ? (
+        <p class="text-center text-brand-stone">No posts published yet. Check back soon.</p>
+      ) : (
+        <div class="divide-y divide-brand-taupe-light">
+          {posts.map((post) => (
+            <article class="py-10 first:pt-0">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <time datetime={post.data.pubDate.toISOString()} class="text-xs text-brand-stone font-medium uppercase tracking-wider">
+                  {formatDate(post.data.pubDate)}
+                </time>
+                {post.data.tags.slice(0, 3).map((tag: string) => (
+                  <span class="text-xs bg-brand-forest-light text-brand-forest-dark font-medium px-2.5 py-0.5 rounded-full">{tag.replace(/-/g, ' ')}</span>
+                ))}
+              </div>
+              <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-black hover:text-brand-forest transition-colors">
+                <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+              </h2>
+              <p class="text-brand-black/70 mt-3 leading-relaxed">{post.data.description}</p>
+              <div class="mt-4 flex items-center gap-4">
+                <a href={`/blog/${post.slug}/`} class="text-brand-forest font-semibold text-sm hover:underline">Read Article →</a>
+                <span class="text-brand-stone text-sm">By {post.data.author}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Ready to Take the Next Step?"
+    subtext="Whether you're buying, selling, or investing in Gaston County — we're here to help."
+    primaryCTA={{ text: 'Free Consultation', href: '/contact/' }}
+    variant="taupe"
+  />
+</BaseLayout>

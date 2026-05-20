@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Jason Eudy",
+    "slug": "jason-eudy",
+    "title": "Operating Manager",
+    "bio": "With a passion for real estate and a commitment to excellence, Jason is dedicated to helping clients navigate the complex housing market. With over 5 years of real estate experience, he brings a wealth of knowledge and a personalized approach to every transaction. Known for his strong negotiation skills and attention to detail, Jason ensures that buyers find their dream homes and sellers and investors achieve the best possible outcomes. When not assisting clients, Jason enjoys spending time with his family, enjoying the outdoors, and adding to their deep understanding of the community. Whether you're a first-time homebuyer, an investor, or are looking to sell, Jason is here to guide you every step of the way.",
+    "photo": "/images/team/jason-eudy.jpg",
+    "photoAlt": "Jason Eudy, Operating Manager at Palm & Cedar Ventures in Gastonia, NC",
+    "sameAs": []
+  },
+  {
+    "name": "Morgan Colvard",
+    "slug": "morgan-colvard",
+    "title": "Chief Marketing Officer",
+    "bio": "As a dynamic and results-driven marketing leader, Morgan brings over 6 years of experience in developing impactful marketing strategies that drive brand growth and engagement. Known for her innovative approach, she excels at leveraging market insights and data analytics to create campaigns that resonate with target audiences. With expertise in digital marketing, content creation, and brand management specific to real estate, Morgan is committed to achieving outstanding results and fostering a collaborative environment. Outside of work, Morgan is passionate about baking, spending time with her family, reading, and learning about the latest marketing initiatives which enriches her creativity and perspective in the ever-evolving marketing landscape.",
+    "photo": "/images/team/morgan-colvard.jpg",
+    "photoAlt": "Morgan Colvard, Chief Marketing Officer at Palm & Cedar Ventures",
+    "sameAs": []
+  }
+]

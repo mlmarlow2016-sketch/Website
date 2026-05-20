@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans text-brand-black scroll-smooth;
+  }
+
+  body {
+    @apply bg-brand-offwhite;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-brand-black;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* Details/Summary accordion reset */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-brand-forest text-white font-semibold px-6 py-3 rounded hover:bg-brand-forest-dark transition-colors duration-200 text-sm tracking-wide;
+  }
+
+  .btn-secondary {
+    @apply inline-block border-2 border-brand-forest text-brand-forest font-semibold px-6 py-3 rounded hover:bg-brand-forest hover:text-white transition-colors duration-200 text-sm tracking-wide;
+  }
+
+  .btn-taupe {
+    @apply inline-block bg-brand-taupe text-white font-semibold px-6 py-3 rounded hover:bg-brand-taupe-dark transition-colors duration-200 text-sm tracking-wide;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl text-brand-black leading-tight;
+  }
+
+  .section-subheading {
+    @apply text-brand-taupe text-lg mt-3 leading-relaxed;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-brand-taupe-light p-6;
+  }
+
+  .badge-sold {
+    @apply bg-brand-forest text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full;
+  }
+
+  .badge-coming-soon {
+    @apply bg-brand-taupe text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full;
+  }
+
+  .badge-available {
+    @apply bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full;
+  }
+}

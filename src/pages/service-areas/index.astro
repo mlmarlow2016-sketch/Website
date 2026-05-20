@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import serviceAreas from '../../data/serviceAreas.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Service Areas', url: 'https://palmcedarventures.com/service-areas/' },
+];
+
+const ncAreas = serviceAreas.filter((a) => a.state === 'NC');
+const scAreas = serviceAreas.filter((a) => a.state === 'SC');
+---
+
+<BaseLayout
+  title="Service Areas | Palm & Cedar Ventures | Gaston County NC & Beyond"
+  description="Palm & Cedar Ventures serves Gastonia, NC and a broad surrounding region including Gaston, Cleveland, Lincoln, Catawba, and Iredell counties in NC and Cherokee and York counties in Upstate SC."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <section class="bg-brand-taupe-light py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Our Service Areas</h1>
+      <p class="mt-5 text-brand-taupe text-lg leading-relaxed">
+        We're based in Gastonia, NC and serve a wide region within roughly one to two hours — excluding the Charlotte metro core. If you're not sure whether we cover your area, call us.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- North Carolina -->
+      <div class="mb-14">
+        <h2 class="section-heading mb-2">North Carolina Communities</h2>
+        <p class="text-brand-taupe mb-8">Gaston, Cleveland, Lincoln, Catawba, and Iredell counties</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {ncAreas.map((area) => (
+            <a
+              href={`/service-areas/${area.slug}/`}
+              class="card hover:border-brand-forest hover:shadow-md transition-all group"
+            >
+              <div class="font-semibold text-brand-black group-hover:text-brand-forest transition-colors">{area.name}</div>
+              <div class="text-xs text-brand-taupe mt-1">{area.county} County</div>
+              <div class="text-xs text-brand-stone mt-0.5">{area.distanceText}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- South Carolina -->
+      <div>
+        <h2 class="section-heading mb-2">Upstate South Carolina</h2>
+        <p class="text-brand-taupe mb-8">Cherokee and York counties</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {scAreas.map((area) => (
+            <a
+              href={`/service-areas/${area.slug}/`}
+              class="card hover:border-brand-forest hover:shadow-md transition-all group"
+            >
+              <div class="font-semibold text-brand-black group-hover:text-brand-forest transition-colors">{area.name}</div>
+              <div class="text-xs text-brand-taupe mt-1">{area.county} County, SC</div>
+              <div class="text-xs text-brand-stone mt-0.5">{area.distanceText}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Don't See Your Area Listed?"
+    subtext="Give us a call — we may still be able to help, and our service territory continues to grow."
+    primaryCTA={{ text: 'Contact Us', href: '/contact/' }}
+    secondaryCTA={{ text: 'Call (704) 916-9299', href: 'tel:+17049169299' }}
+  />
+</BaseLayout>

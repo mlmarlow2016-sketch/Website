@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../../components/BreadcrumbNav.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import services from '../../data/services.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Services', url: 'https://palmcedarventures.com/services/' },
+];
+---
+
+<BaseLayout
+  title="Real Estate Services in Gastonia, NC | Palm & Cedar Ventures"
+  description="Palm & Cedar Ventures provides home buying, home selling, private lending, and investment property services throughout Gastonia, NC and Gaston County. Free consultations."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <section class="bg-brand-taupe-light py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Our Services</h1>
+      <p class="mt-5 text-brand-taupe text-lg leading-relaxed">
+        From first-time home purchases to complex investment transactions, Palm &amp; Cedar Ventures provides the local expertise and direct approach that Gaston County clients deserve.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {services.map((service) => (
+          <ServiceCard
+            slug={service.slug}
+            name={service.name}
+            tagline={service.tagline}
+            description={service.description}
+            ctaText="Learn More"
+            featured={false}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Not Sure Which Service Is Right for You?"
+    subtext="We'll walk you through your options in a free, no-obligation consultation."
+    primaryCTA={{ text: 'Contact Us', href: '/contact/' }}
+    secondaryCTA={{ text: 'Call (704) 916-9299', href: 'tel:+17049169299' }}
+  />
+</BaseLayout>

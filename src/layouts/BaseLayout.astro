@@ -1,0 +1,60 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  pubDate?: string;
+  author?: string;
+}
+
+const {
+  title,
+  description,
+  canonical = Astro.url.href,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  pubDate,
+  author,
+} = Astro.props;
+
+const formattedTitle = title.includes('Palm') ? title : `${title} | Palm & Cedar Ventures`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEOHead
+      title={formattedTitle}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogType={ogType}
+      noindex={noindex}
+      pubDate={pubDate}
+      author={author}
+    />
+    <slot name="head" />
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-brand-forest focus:text-white focus:px-4 focus:py-2 focus:rounded"
+    >
+      Skip to main content
+    </a>
+  </body>
+</html>

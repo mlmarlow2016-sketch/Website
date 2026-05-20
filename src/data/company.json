@@ -1,0 +1,53 @@
+{
+  "name": "Palm & Cedar Ventures",
+  "legalName": "Palm & Cedar Ventures, LLC",
+  "tagline": "Your Trusted Real Estate Partner in Gaston County and Beyond",
+  "description": "Palm & Cedar Ventures is a real estate investment company serving Gastonia, NC and surrounding communities. We help homeowners sell their properties, guide buyers to their dream homes, connect investors with opportunities, and provide private real estate lending throughout Gaston County and the surrounding region.",
+  "domain": "palmcedarventures.com",
+  "website": "https://palmcedarventures.com",
+  "phone": "704-916-9299",
+  "phoneHref": "tel:+17049169299",
+  "phoneDisplay": "(704) 916-9299",
+  "email": "info@palmcedarventures.com",
+  "city": "Gastonia",
+  "state": "NC",
+  "stateFullName": "North Carolina",
+  "zip": "28056",
+  "country": "US",
+  "address": {
+    "city": "Gastonia",
+    "state": "NC",
+    "zip": "28056",
+    "country": "US"
+  },
+  "hours": {
+    "Monday": "8:00 AM – 7:00 PM",
+    "Tuesday": "8:00 AM – 7:00 PM",
+    "Wednesday": "8:00 AM – 7:00 PM",
+    "Thursday": "8:00 AM – 7:00 PM",
+    "Friday": "8:00 AM – 7:00 PM",
+    "Saturday": "8:00 AM – 7:00 PM",
+    "Sunday": "Closed"
+  },
+  "hoursSchema": [
+    {
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    }
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/share/1DACNXDaUB/?mibextid=wwXIfr",
+    "instagram": "https://www.instagram.com/palmcedarventures?igsh=dXA2czZ6Z3dxMXJv"
+  },
+  "priceRange": "$$",
+  "areaServed": [
+    "Gaston County, NC",
+    "Cleveland County, NC",
+    "Lincoln County, NC",
+    "Catawba County, NC",
+    "Iredell County, NC",
+    "Cherokee County, SC",
+    "York County, SC"
+  ]
+}

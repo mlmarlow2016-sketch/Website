@@ -1,0 +1,128 @@
+---
+import company from '../data/company.json';
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  {
+    label: 'Services',
+    href: '/services/',
+    children: [
+      { label: 'Home Buying', href: '/services/home-buying/' },
+      { label: 'Home Selling', href: '/services/home-selling/' },
+      { label: 'Private Lending', href: '/services/private-lending/' },
+      { label: 'Investment Properties', href: '/services/investment-properties/' },
+    ],
+  },
+  { label: 'About Us', href: '/about/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Service Areas', href: '/service-areas/' },
+  { label: 'Blog', href: '/blog/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <!-- Checkbox must be a direct header child so mobile nav drawer can use peer-checked: -->
+  <input type="checkbox" id="mobile-nav-toggle" class="peer sr-only" aria-label="Toggle navigation" />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 shrink-0" aria-label="Palm & Cedar Ventures — Home">
+        <span class="font-serif text-xl font-bold text-brand-forest leading-tight">
+          Palm <span class="text-brand-taupe">&amp;</span> Cedar
+          <span class="block text-xs font-sans font-semibold text-brand-taupe tracking-widest uppercase -mt-1">Ventures, LLC</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {navItems.map((item) => (
+          item.children ? (
+            <div class="relative group">
+              <button
+                class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-brand-black hover:text-brand-forest transition-colors rounded"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {item.label}
+                <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="absolute top-full left-0 mt-1 w-52 bg-white rounded-lg shadow-lg border border-brand-taupe-light opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    class="block px-4 py-2.5 text-sm text-brand-black hover:text-brand-forest hover:bg-brand-offwhite first:rounded-t-lg last:rounded-b-lg transition-colors"
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class={`px-3 py-2 text-sm font-medium transition-colors rounded ${
+                currentPath === item.href
+                  ? 'text-brand-forest font-semibold'
+                  : 'text-brand-black hover:text-brand-forest'
+              }`}
+            >
+              {item.label}
+            </a>
+          )
+        ))}
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-3">
+        <a href={company.phoneHref} class="text-sm font-semibold text-brand-forest hover:text-brand-forest-dark transition-colors">
+          {company.phoneDisplay}
+        </a>
+        <a href="/contact/" class="btn-primary text-sm">Free Consultation</a>
+      </div>
+
+      <!-- Mobile hamburger label (toggles the sr-only checkbox above) -->
+      <label
+        for="mobile-nav-toggle"
+        class="lg:hidden flex flex-col gap-1.5 cursor-pointer p-2 rounded hover:bg-brand-offwhite transition-colors"
+        aria-label="Open navigation menu"
+      >
+        <span class="block w-6 h-0.5 bg-brand-black"></span>
+        <span class="block w-6 h-0.5 bg-brand-black"></span>
+        <span class="block w-6 h-0.5 bg-brand-black"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Mobile Nav drawer — peer sibling of the checkbox above -->
+  <div class="lg:hidden hidden peer-checked:block border-t border-brand-taupe-light bg-white">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+      {navItems.map((item) => (
+        item.children ? (
+          <div>
+            <span class="block px-3 py-2 text-xs font-bold uppercase tracking-wider text-brand-taupe">{item.label}</span>
+            {item.children.map((child) => (
+              <a href={child.href} class="block pl-6 pr-3 py-2 text-sm text-brand-black hover:text-brand-forest transition-colors">
+                {child.label}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a href={item.href} class="block px-3 py-2 text-sm font-medium text-brand-black hover:text-brand-forest transition-colors">
+            {item.label}
+          </a>
+        )
+      ))}
+      <div class="mt-3 pt-3 border-t border-brand-taupe-light flex flex-col gap-2">
+        <a href={company.phoneHref} class="text-center text-sm font-semibold text-brand-forest py-2">{company.phoneDisplay}</a>
+        <a href="/contact/" class="btn-primary text-center">Free Consultation</a>
+      </div>
+    </nav>
+  </div>
+</header>
+

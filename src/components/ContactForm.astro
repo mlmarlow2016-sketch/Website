@@ -1,0 +1,127 @@
+---
+interface Props {
+  subject?: string;
+  compact?: boolean;
+}
+
+const { subject = 'Website Inquiry', compact = false } = Astro.props;
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="space-y-5"
+  novalidate
+>
+  <!-- Web3Forms access key — replace with your actual key from web3forms.com -->
+  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="Palm & Cedar Ventures Website" />
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
+
+  {!compact && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div>
+        <label for="first-name" class="block text-sm font-medium text-brand-black mb-1.5">First Name <span class="text-red-500" aria-hidden="true">*</span></label>
+        <input
+          type="text"
+          id="first-name"
+          name="first_name"
+          required
+          autocomplete="given-name"
+          class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition"
+          placeholder="Jane"
+        />
+      </div>
+      <div>
+        <label for="last-name" class="block text-sm font-medium text-brand-black mb-1.5">Last Name <span class="text-red-500" aria-hidden="true">*</span></label>
+        <input
+          type="text"
+          id="last-name"
+          name="last_name"
+          required
+          autocomplete="family-name"
+          class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition"
+          placeholder="Smith"
+        />
+      </div>
+    </div>
+  )}
+
+  {compact && (
+    <div>
+      <label for="name-compact" class="block text-sm font-medium text-brand-black mb-1.5">Your Name <span class="text-red-500" aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="name-compact"
+        name="name"
+        required
+        autocomplete="name"
+        class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition"
+        placeholder="Jane Smith"
+      />
+    </div>
+  )}
+
+  <div>
+    <label for="email" class="block text-sm font-medium text-brand-black mb-1.5">Email Address <span class="text-red-500" aria-hidden="true">*</span></label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      autocomplete="email"
+      class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition"
+      placeholder="jane@email.com"
+    />
+  </div>
+
+  <div>
+    <label for="phone" class="block text-sm font-medium text-brand-black mb-1.5">Phone Number</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      autocomplete="tel"
+      class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition"
+      placeholder="(704) 555-0100"
+    />
+  </div>
+
+  {!compact && (
+    <div>
+      <label for="inquiry-type" class="block text-sm font-medium text-brand-black mb-1.5">I'm interested in…</label>
+      <select
+        id="inquiry-type"
+        name="inquiry_type"
+        class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition bg-white"
+      >
+        <option value="">Select an option</option>
+        <option value="buying">Buying a Home</option>
+        <option value="selling">Selling My Home</option>
+        <option value="lending">Private Lending</option>
+        <option value="investing">Investment Properties</option>
+        <option value="general">General Question</option>
+      </select>
+    </div>
+  )}
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-brand-black mb-1.5">Message <span class="text-red-500" aria-hidden="true">*</span></label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      rows={compact ? 4 : 5}
+      class="w-full border border-brand-taupe-light rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-forest focus:border-transparent transition resize-y"
+      placeholder="Tell us how we can help…"
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary w-full text-center">Send Message</button>
+
+  <p class="text-xs text-brand-stone text-center">
+    We typically respond within one business day. You can also call us at
+    <a href="tel:+17049169299" class="underline hover:text-brand-forest">(704) 916-9299</a>.
+  </p>
+</form>

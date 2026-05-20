@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbNav from '../components/BreadcrumbNav.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://palmcedarventures.com/' },
+  { name: 'Homes for Sale', url: 'https://palmcedarventures.com/homes-for-sale/' },
+];
+---
+
+<BaseLayout
+  title="Homes for Sale in Gastonia, NC | Palm & Cedar Ventures"
+  description="Browse available homes for sale in Gastonia, NC and Gaston County through Palm & Cedar Ventures. Contact us to access our full inventory including off-market listings."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <BreadcrumbNav items={breadcrumbs} />
+  </div>
+
+  <section class="bg-brand-taupe-light py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-brand-black">Homes for Sale</h1>
+      <p class="mt-4 text-brand-taupe text-lg leading-relaxed">
+        Browse available properties in Gastonia, NC and throughout Gaston County. Our inventory includes both listed properties and off-market opportunities.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-block bg-brand-forest-light rounded-full p-6 mb-6" aria-hidden="true">
+        <svg class="w-10 h-10 text-brand-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+      </div>
+      <h2 class="font-serif text-2xl font-bold text-brand-black">Listings Coming Soon</h2>
+      <p class="text-brand-black/70 mt-4 leading-relaxed">
+        We're working on adding our available inventory here. In the meantime, contact us directly to get access to our current listings — including off-market properties not available anywhere else.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact/" class="btn-primary">Contact Us for Current Inventory</a>
+        <a href="tel:+17049169299" class="btn-secondary">Call (704) 916-9299</a>
+      </div>
+      <p class="text-sm text-brand-stone mt-6">
+        As one of the area's most active home sellers, we frequently have properties available before they're publicly listed.
+      </p>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Looking for a Specific Property?"
+    subtext="Tell us what you're looking for and we'll match you with current and upcoming inventory in Gaston County."
+    primaryCTA={{ text: 'Tell Us What You Need', href: '/contact/' }}
+    variant="offwhite"
+  />
+</BaseLayout>

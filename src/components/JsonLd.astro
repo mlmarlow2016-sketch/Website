@@ -1,0 +1,14 @@
+---
+interface Props {
+  schema: object | object[];
+}
+
+const { schema } = Astro.props;
+
+const isArray = Array.isArray(schema);
+const output = isArray
+  ? { '@context': 'https://schema.org', '@graph': schema }
+  : schema;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(output)} />
