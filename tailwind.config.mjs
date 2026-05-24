@@ -13,6 +13,7 @@ export default {
           forest: '#334629',
           'forest-dark': '#243320',
           'forest-light': '#E8EDE4',
+          stone: '#9E9089',
           black: '#000000',
           offwhite: '#FAF9F7',
           white: '#FFFFFF',
